@@ -1,6 +1,6 @@
 import type { ExKinkCategory, InKinkCategory, ExKink } from "../types/kinks";
 import type { Rating } from "../types/ratings";
-import { APP_TITLE } from "../version";
+import { APP_TITLE, SITE_URL } from "../version";
 
 export type ImageStyle = 'classic' | 'faceoff';
 
@@ -20,6 +20,7 @@ const config = {
   legendHeight: 40,
   legendItemWidth: 120,
   legendOffset: 15,
+  footerHeight: 30,
   scale: 2,
 } as const;
 
@@ -81,7 +82,8 @@ export const generateKinklistImages = (
 
     const numCols = split ? config.colsPerImage : config.numCols;
     const logicalWidth = config.offsetLeft + (numCols * categoryWidth) + ((numCols - 1) * config.columnGap) + config.offsetRight;
-    const logicalHeight = config.offsetTop + groupTallest + config.offsetBottom + config.legendHeight + 12;
+    const footerSpace = SITE_URL ? config.footerHeight : 0;
+    const logicalHeight = config.offsetTop + groupTallest + config.offsetBottom + config.legendHeight + 12 + footerSpace;
     const { canvas, context } = createScaledCanvas(logicalWidth, logicalHeight);
 
     addUsernameToCanvas(context, username);
@@ -89,7 +91,8 @@ export const generateKinklistImages = (
       drawPageNumber(context, partIndex + 1, totalPages, logicalWidth);
     }
     drawAllColumns(context, colGroup, ratings, categoryWidth, imageStyle);
-    drawLegend(context, ratings, logicalWidth, logicalHeight);
+    drawLegend(context, ratings, logicalWidth, logicalHeight - footerSpace);
+    if (SITE_URL) drawFooter(context, logicalWidth, logicalHeight);
 
     canvases.push(canvas);
   }
@@ -347,10 +350,33 @@ const drawCategoryFaceOff = (context: CanvasRenderingContext2D, x: number, y: nu
   }
 };
 
+const drawFooter = (context: CanvasRenderingContext2D, canvasWidth: number, canvasHeight: number): void => {
+  const footerTop = canvasHeight - config.footerHeight;
+
+  // Border between the legend and the footer
+  const lineY = Math.floor(footerTop) + 0.5;
+  context.beginPath();
+  context.moveTo(-1, lineY);
+  context.lineTo(canvasWidth + 1, lineY);
+  context.strokeStyle = 'rgba(0, 0, 0, 0.2)';
+  context.lineWidth = 1;
+  context.stroke();
+
+  const pretty = SITE_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
+  const text = `Create your list at ${pretty}`;
+  context.font = '11px "Inter Variable"';
+  context.fillStyle = '#000000';
+  const textWidth = context.measureText(text).width;
+  context.save();
+  context.textBaseline = 'middle';
+  context.fillText(text, (canvasWidth - textWidth) / 2, footerTop + config.footerHeight / 2);
+  context.restore();
+};
+
 const drawLegend = (context: CanvasRenderingContext2D, ratings: Rating[], canvasWidth: number, canvasHeight: number): void => {
   const legendPadding = 8;
   const legendTop = canvasHeight - config.legendHeight - legendPadding;
-  const legendY = legendTop + legendPadding + 15;
+  const legendY = legendTop + legendPadding + 16;
 
   const lineY = Math.floor(legendTop) + 0.5;
   context.beginPath();
