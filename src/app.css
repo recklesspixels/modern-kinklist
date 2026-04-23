@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+
+  --color-surface-page: #f4f4f6;
+  --color-surface-card: #ffffff;
+  --color-surface-header: #ffffff;
+  --color-surface-dialog: #ffffff;
+  --color-text-primary: #111111;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-primary: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-danger: #dc2626;
+  --color-danger-hover: #b91c1c;
+
+  /* Theme-aware ink: black in light, white in dark (and its contrast) */
+  --color-ink: #000000;
+  --color-ink-contrast: #ffffff;
+
+  --font-size-base: 15px;
+}
+
+/*
+  Dark mode overrides. Tailwind v4 uses @custom-variant for the dark selector.
+  We use the "class" strategy: dark mode activates when <html> has class="dark".
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Override theme colors in dark mode using a global layer.
+  These CSS variables are picked up by Tailwind utilities like bg-surface-page, text-text-primary, etc.
+*/
+.dark {
+  --color-surface-page: #161618;
+  --color-surface-card: #1e1e21;
+  --color-surface-header: #1e1e21;
+  --color-surface-dialog: #232326;
+  --color-text-primary: #e8e8ec;
+  --color-text-secondary: #9ca3af;
+  --color-border: #2e2e32;
+  --color-primary: #6366f1;
+  --color-primary-hover: #818cf8;
+  --color-danger: #ef4444;
+  --color-danger-hover: #f87171;
+
+  --color-ink: #ffffff;
+  --color-ink-contrast: #000000;
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+html {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 15px;
+}
+
+h1, h2, h3, h4, h5 {
+  padding: 0;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Accessibility utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Tooltip system — shown on parent button hover, overrides .sr-only */
+button:hover > .tooltip {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  margin-top: 4px;
+  width: auto;
+  height: auto;
+  padding: 0.25em 0.5em;
+  overflow: visible;
+  clip: auto;
+  background-color: #1f2937;
+  font-size: 0.75rem;
+  color: #fff;
+  white-space: nowrap;
+  border-radius: 6px;
+  transform: translateX(-50%);
+  isolation: isolate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+button:hover > .tooltip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+button:hover > .tooltip.tooltip--left {
+  top: 50%;
+  left: auto;
+  right: 100%;
+  margin-top: 0;
+  margin-right: 4px;
+  transform: translateY(-50%);
+}
+
+button:hover > .tooltip.tooltip--left::before {
+  top: 50%;
+  left: 100%;
+}

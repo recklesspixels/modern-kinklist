@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Build output
+dist/
+build/
+out/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# TypeScript build artifacts
+*.tsbuildinfo
+vite.config.d.ts
+
+# Logs
+*.log
+npm-debug.log*
+
+# Superpowers brainstorming
+.superpowers/
+docs/
+
+# Design source files
+*.fig
