@@ -3,10 +3,10 @@ import { ref } from 'vue';
 import Dialog from './Dialog.vue';
 
 const emit = defineEmits<{
-  close: [result: 'classic' | 'faceoff' | false];
+  close: [result: 'classic' | 'modern' | false];
 }>();
 
-const selected = ref<'classic' | 'faceoff'>('classic');
+const selected = ref<'classic' | 'modern'>('modern');
 
 function onButtonClick(name: string) {
   if (name === 'cancel') emit('close', false);
@@ -18,12 +18,12 @@ function onButtonClick(name: string) {
   <Dialog titleText="Image Style" :buttons="['Cancel', '!OK']" @button-click="onButtonClick">
     <div class="flex flex-col gap-3 px-5 py-4 min-w-55">
       <label class="flex items-center gap-2 text-base text-text-primary cursor-pointer">
-        <input v-model="selected" type="radio" value="classic" name="imageStyle" class="accent-primary">
-        Classic
+        <input v-model="selected" type="radio" value="modern" name="imageStyle" class="accent-primary">
+        Modern
       </label>
       <label class="flex items-center gap-2 text-base text-text-primary cursor-pointer">
-        <input v-model="selected" type="radio" value="faceoff" name="imageStyle" class="accent-primary">
-        Face-Off
+        <input v-model="selected" type="radio" value="classic" name="imageStyle" class="accent-primary">
+        Classic
       </label>
     </div>
   </Dialog>

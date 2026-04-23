@@ -6,7 +6,7 @@ import Dialog from './Dialog.vue';
 const props = defineProps<{
   darkMode: boolean;
   splitImages: boolean;
-  imageStyle: 'classic' | 'faceoff' | 'ask';
+  imageStyle: 'classic' | 'modern' | 'ask';
 }>();
 
 const emit = defineEmits<{
@@ -21,7 +21,7 @@ const localImageStyle = ref(props.imageStyle);
 function updateSetting(key: string, value: boolean | string) {
   if (key === 'darkMode') localDarkMode.value = value as boolean;
   else if (key === 'splitImages') localSplitImages.value = value as boolean;
-  else if (key === 'imageStyle') localImageStyle.value = value as 'classic' | 'faceoff' | 'ask';
+  else if (key === 'imageStyle') localImageStyle.value = value as 'classic' | 'modern' | 'ask';
   emit('update', { key, value });
 }
 
@@ -75,12 +75,12 @@ function onButtonClick(name: string) {
             <span class="text-sm text-text-primary">Image Style</span>
             <div class="flex items-center gap-3 ml-auto">
               <label class="flex items-center gap-1.5 text-sm text-text-primary cursor-pointer">
-                <input type="radio" name="imageStyle" value="classic" :checked="localImageStyle === 'classic'" @change="updateSetting('imageStyle', 'classic')" class="accent-primary">
-                Classic
+                <input type="radio" name="imageStyle" value="modern" :checked="localImageStyle === 'modern'" @change="updateSetting('imageStyle', 'modern')" class="accent-primary">
+                Modern
               </label>
               <label class="flex items-center gap-1.5 text-sm text-text-primary cursor-pointer">
-                <input type="radio" name="imageStyle" value="faceoff" :checked="localImageStyle === 'faceoff'" @change="updateSetting('imageStyle', 'faceoff')" class="accent-primary">
-                Face-Off
+                <input type="radio" name="imageStyle" value="classic" :checked="localImageStyle === 'classic'" @change="updateSetting('imageStyle', 'classic')" class="accent-primary">
+                Classic
               </label>
               <label class="flex items-center gap-1.5 text-sm text-text-primary cursor-pointer">
                 <input type="radio" name="imageStyle" value="ask" :checked="localImageStyle === 'ask'" @change="updateSetting('imageStyle', 'ask')" class="accent-primary">

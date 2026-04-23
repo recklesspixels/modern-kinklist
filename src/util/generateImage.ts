@@ -2,7 +2,7 @@ import type { ExKinkCategory, InKinkCategory, ExKink } from "../types/kinks";
 import type { Rating } from "../types/ratings";
 import { APP_TITLE, SITE_URL } from "../version";
 
-export type ImageStyle = 'classic' | 'faceoff';
+export type ImageStyle = 'classic' | 'modern';
 
 const config = {
   numCols: 6,
@@ -62,7 +62,7 @@ export const generateKinklistImages = (
   imageStyle: ImageStyle = 'classic',
 ): HTMLCanvasElement[] => {
   const exCategories = stripIds(inCategories);
-  const categoryWidth = imageStyle === 'faceoff'
+  const categoryWidth = imageStyle === 'modern'
     ? computeFaceoffColumnWidth(exCategories)
     : config.categoryWidthClassic;
 
@@ -115,7 +115,7 @@ const createScaledCanvas = (logicalWidth: number, logicalHeight: number): { canv
 };
 
 const drawAllColumns = (context: CanvasRenderingContext2D, columns: ExKinkCategory[][], ratings: Rating[], categoryWidth: number, imageStyle: ImageStyle): void => {
-  const drawFn = imageStyle === 'faceoff' ? drawCategoryFaceOff : drawCategory;
+  const drawFn = imageStyle === 'modern' ? drawCategoryModern : drawCategory;
   for (let i = 0; i < columns.length; i++) {
     const column = columns[i];
     const xOffset = config.offsetLeft + (categoryWidth + config.columnGap) * i;
@@ -261,7 +261,7 @@ const drawCategory = (context: CanvasRenderingContext2D, x: number, y: number, c
   }
 };
 
-const drawCategoryFaceOff = (context: CanvasRenderingContext2D, x: number, y: number, category: ExKinkCategory, ratings: Rating[], categoryWidth: number): void => {
+const drawCategoryModern = (context: CanvasRenderingContext2D, x: number, y: number, category: ExKinkCategory, ratings: Rating[], categoryWidth: number): void => {
   // Single-subcategory categories render the same as classic
   if (category.subcategories.length <= 1) {
     drawCategory(context, x, y, category, ratings, categoryWidth);

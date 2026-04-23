@@ -26,7 +26,7 @@ const categories = ref<InKinkCategory[]>([]);
 const username = ref('');
 const darkMode = ref(false);
 const splitImages = ref(false);
-const imageStyle = ref<ImageStyle | 'ask'>('classic');
+const imageStyle = ref<ImageStyle | 'ask'>('modern');
 const numColumns = ref(4);
 
 // Load settings early so dark mode is applied before first paint
@@ -171,7 +171,7 @@ function loadJson() {
         if (data.settings) {
           if (typeof data.settings.darkMode === 'boolean') darkMode.value = data.settings.darkMode;
           if (typeof data.settings.splitImages === 'boolean') splitImages.value = data.settings.splitImages;
-          if (['classic', 'faceoff', 'ask'].includes(data.settings.imageStyle)) imageStyle.value = data.settings.imageStyle;
+          if (['classic', 'modern', 'ask'].includes(data.settings.imageStyle)) imageStyle.value = data.settings.imageStyle;
           saveSettings();
         }
         categories.value = (data.categories || []).map((cat: ExKinkCategory): InKinkCategory => ({
@@ -299,7 +299,7 @@ function loadSettings() {
       const settings = JSON.parse(saved);
       if (typeof settings.darkMode === 'boolean') darkMode.value = settings.darkMode;
       if (typeof settings.splitImages === 'boolean') splitImages.value = settings.splitImages;
-      if (['classic', 'faceoff', 'ask'].includes(settings.imageStyle)) imageStyle.value = settings.imageStyle;
+      if (['classic', 'modern', 'ask'].includes(settings.imageStyle)) imageStyle.value = settings.imageStyle;
     }
   } catch {
     // ignore

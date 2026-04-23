@@ -90,10 +90,10 @@ Simple:
 
 Two layout styles for exported images:
 
+- **Modern (default):** For 2-subcategory categories, circles flank the kink name left/right. Single-subcategory categories render as classic. Column width is dynamic, computed from the longest kink name.
 - **Classic:** Subcategory circles left of kink name, comma-separated subcategory subtitle.
-- **Face-Off:** For 2-subcategory categories, circles flank the kink name left/right. Single-subcategory categories render as classic. Column width is dynamic, computed from the longest kink name.
 
-Setting: Classic / Face-Off / Ask Each Time. "Ask" shows a dialog before each export.
+Setting: Modern / Classic / Ask Each Time. "Ask" shows a dialog before each export.
 
 ## Settings Persistence
 
